@@ -253,6 +253,32 @@
       gap: 6px;
     }
 
+    .price-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .price-badge {
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #10b981, #06b6d4);
+      color: #020617;
+    }
+
+    .promo-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 255, 157, 0.14);
+      border: 1px solid rgba(0, 255, 157, 0.45);
+      color: #6ee7b7;
+    }
+
     .tag {
       font-size: 0.7rem;
       padding: 3px 8px;
@@ -457,14 +483,16 @@
 
     const PROJECTS = [
       {
-        id: "plataforma-nfc",
-        titulo: "Plataforma Linktrees NFC & Analíticas",
-        categoria: "Sistemas",
-        descripcion: "Sistema completo para administrar negocios NFC, personalizar temas en vivo y medir clics y visitas en tiempo real.",
-        icono: "fas fa-chart-line",
-        color: "#6366f1",
-        tags: ["Dashboard", "Analíticas", "NFC"],
-        url: "https://alvapcompany.github.io/linktrees/"
+        id: "tarjeta-nfc-linktree",
+        titulo: "Creación de Tarjeta NFC + Linktree",
+        categoria: "Tarjetas NFC",
+        precio: "$199 MXN",
+        promo: "2 meses gratis",
+        descripcion: "Diseño y creación de tu tarjeta inteligente NFC personalizada con tu página Linktree oficial lista para compartir redes, WhatsApp y ubicación.",
+        icono: "fas fa-wifi",
+        color: "#00ff9d",
+        tags: ["Tarjeta NFC", "Linktree", "2 Meses Gratis"],
+        url: ""
       },
       {
         id: "consultorio-dental",
@@ -600,7 +628,9 @@
     function renderGrid() {
       const grid = document.getElementById("catalogGrid");
       grid.innerHTML = PROJECTS.map(p => {
-        const waHref = `${WA_BASE}?text=${encodeURIComponent("Hola, me interesa información sobre el proyecto: " + p.titulo)}`;
+        const waDetails = [p.precio, p.promo].filter(Boolean).join(" - ");
+        const waMsg = `Hola, me interesa información sobre el proyecto: ${p.titulo}${waDetails ? ` (${waDetails})` : ""}`;
+        const waHref = `${WA_BASE}?text=${encodeURIComponent(waMsg)}`;
         return `
           <article class="card" data-category="${escapeHtml(p.categoria)}">
             <div class="card-top">
@@ -611,6 +641,12 @@
             </div>
 
             <h2 class="card-title">${escapeHtml(p.titulo)}</h2>
+            ${(p.precio || p.promo) ? `
+              <div class="price-row">
+                ${p.precio ? `<span class="price-badge">${escapeHtml(p.precio)}</span>` : ""}
+                ${p.promo ? `<span class="promo-badge">${escapeHtml(p.promo)}</span>` : ""}
+              </div>
+            ` : ""}
             <p class="card-desc">${escapeHtml(p.descripcion)}</p>
 
             <div class="tags">
