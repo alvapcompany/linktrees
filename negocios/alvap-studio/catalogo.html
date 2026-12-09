@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo de Proyectos | Alvap Digital Studio</title>
+  <meta name="description" content="Portafolio y catálogo interactivo de proyectos de Alvap Digital Studio: Sistemas Web, Páginas Web, Invitaciones Digitales y Tarjetas NFC.">
+  <meta name="theme-color" content="#020617">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <style>
+    :root {
+      --bg-base: #020617;
+      --bg-matrix: radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.14), transparent 40%),
+                   radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.12), transparent 45%),
+                   linear-gradient(160deg, #020617 0%, #06131f 55%, #020617 100%);
+      --card-bg: rgba(10, 20, 35, 0.78);
+      --card-border: rgba(16, 185, 129, 0.25);
+      --card-border-hover: rgba(16, 185, 129, 0.75);
+      --accent: #10b981;
+      --accent-cyan: #06b6d4;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --radius: 16px;
+      --font: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg-matrix);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(2, 6, 23, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--card-border);
+      padding: 12px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: border-color 0.2s, background 0.2s;
+      white-space: nowrap;
+    }
+
+    .back-btn:hover {
+      border-color: var(--accent);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .topbar-title {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      text-align: center;
+      background: linear-gradient(90deg, #f8fafc, #10b981);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .wa-top-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: #25d366;
+      color: #022c22;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: transform 0.15s, opacity 0.2s;
+      white-space: nowrap;
+    }
+
+    .wa-top-btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--card-border);
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+      border-color: transparent;
+      color: #020617;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35);
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 680px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1020px) {
+      .grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* Card */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--card-border-hover);
+      transform: translateY(-2px);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      border: 1px solid transparent;
+      flex-shrink: 0;
+    }
+
+    .cat-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+    }
+
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+    }
+
+    /* Small-screen On-Demand Preview */
+    .preview-frame {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #030712;
+    }
+
+    .preview-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px;
+      text-align: center;
+      background: radial-gradient(circle at center, rgba(16, 185, 129, 0.08), transparent 70%);
+    }
+
+    .preview-placeholder i {
+      font-size: 1.8rem;
+      opacity: 0.85;
+    }
+
+    .preview-placeholder span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .quick-view-btn {
+      appearance: none;
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .quick-view-btn:hover {
+      background: rgba(16, 185, 129, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .preview-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: none;
+      background: #0f172a;
+    }
+
+    .preview-stage.active {
+      display: block;
+    }
+
+    .preview-loader {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: #6ee7b7;
+      background: #030712;
+      z-index: 2;
+    }
+
+    .preview-stage iframe {
+      width: 200%;
+      height: 200%;
+      border: 0;
+      transform: scale(0.5);
+      transform-origin: top left;
+      background: #ffffff;
+    }
+
+    .preview-close-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 5;
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(2, 6, 23, 0.85);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .preview-close-btn:hover {
+      background: #ef4444;
+      border-color: #ef4444;
+    }
+
+    /* Card Actions */
+    .actions {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .btn-primary,
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+
+    .btn-primary {
+      flex: 1 1 auto;
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+      color: #020617;
+    }
+
+    .btn-wa {
+      flex: 1 1 auto;
+      background: rgba(37, 211, 102, 0.15);
+      border: 1px solid rgba(37, 211, 102, 0.5);
+      color: #86efac;
+    }
+
+    .btn-primary:hover,
+    .btn-wa:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./index.html" class="back-btn">
+        <i class="fas fa-arrow-left"></i>
+        <span>Volver</span>
+      </a>
+      <h1 class="topbar-title">Catálogo de Proyectos</h1>
+      <a href="https://wa.me/528446041874?text=Hola%2C%20vi%20su%20cat%C3%A1logo%20de%20proyectos%20y%20me%20interesa%20cotizar." target="_blank" rel="noopener noreferrer" class="wa-top-btn">
+        <i class="fab fa-whatsapp"></i>
+        <span>WhatsApp</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <p>Explora nuestros sistemas web, páginas corporativas, invitaciones digitales y tarjetas NFC inteligentes. Usa <strong>Vista Rápida</strong> para previsualizar en vivo.</p>
+    </div>
+
+    <div class="filters" role="tablist" aria-label="Filtrar proyectos por categoría">
+      <button type="button" class="filter-btn active" onclick="filterProjects('Todos', this)">Todos</button>
+      <button type="button" class="filter-btn" onclick="filterProjects('Sistemas', this)">Sistemas</button>
+      <button type="button" class="filter-btn" onclick="filterProjects('Páginas Web', this)">Páginas Web</button>
+      <button type="button" class="filter-btn" onclick="filterProjects('Invitaciones', this)">Invitaciones</button>
+      <button type="button" class="filter-btn" onclick="filterProjects('Tarjetas NFC', this)">Tarjetas NFC</button>
+    </div>
+
+    <section id="catalogGrid" class="grid" aria-live="polite"></section>
+  </main>
+
+  <script>
+    const WA_BASE = "https://wa.me/528446041874";
+
+    const PROJECTS = [
+      {
+        id: "plataforma-nfc",
+        titulo: "Plataforma Linktrees NFC & Analíticas",
+        categoria: "Sistemas",
+        descripcion: "Sistema completo para administrar negocios NFC, personalizar temas en vivo y medir clics y visitas en tiempo real.",
+        icono: "fas fa-chart-line",
+        color: "#6366f1",
+        tags: ["Dashboard", "Analíticas", "NFC"],
+        url: "https://alvapcompany.github.io/linktrees/"
+      },
+      {
+        id: "consultorio-dental",
+        titulo: "Sistema de Agenda y Expediente Clínico Dental",
+        categoria: "Sistemas",
+        descripcion: "Plataforma odontológica conectada a Google Sheets con directorio de pacientes, historial clínico, agenda de citas y exportación a PDF.",
+        icono: "fas fa-tooth",
+        color: "#14b8a6",
+        tags: ["Clínica", "PDF", "Google Sheets"],
+        url: "https://silvermast1.github.io/consultorio-dental-agenda/"
+      },
+      {
+        id: "portal-juridico",
+        titulo: "Portal de Expedientes Jurídicos",
+        categoria: "Sistemas",
+        descripcion: "Sistema web en React y Firebase para gestión, consulta y seguimiento de expedientes legales en tiempo real.",
+        icono: "fas fa-scale-balanced",
+        color: "#3b82f6",
+        tags: ["React", "TypeScript", "Firebase"],
+        url: ""
+      },
+      {
+        id: "skillswap",
+        titulo: "SkillSwap: Plataforma de Intercambio de Habilidades",
+        categoria: "Sistemas",
+        descripcion: "Plataforma web para intercambiar habilidades entre personas con videollamadas y gestión de sesiones.",
+        icono: "fas fa-users",
+        color: "#8b5cf6",
+        tags: ["Web App", "Videollamadas", "Comunidad"],
+        url: ""
+      },
+      {
+        id: "sistema-invitaciones",
+        titulo: "Automatizador de Invitaciones Web + RSVP",
+        categoria: "Sistemas",
+        descripcion: "Sistema en Node.js que genera repositorios, despliega invitaciones web en GitHub Pages y conecta confirmaciones con Google Sheets.",
+        icono: "fas fa-wand-magic-sparkles",
+        color: "#f97316",
+        tags: ["Node.js", "Automatización", "RSVP"],
+        url: ""
+      },
+      {
+        id: "pagina-arquitectura",
+        titulo: "Sitio Web para Despacho de Arquitectura",
+        categoria: "Páginas Web",
+        descripcion: "Página web profesional para estudio de arquitectura con galería de proyectos y diseño responsivo.",
+        icono: "fas fa-building",
+        color: "#64748b",
+        tags: ["Arquitectura", "Portafolio", "Web"],
+        url: "https://silvermast1.github.io/paginaArquitectura/"
+      },
+      {
+        id: "realidad-aumentada",
+        titulo: "Experiencia WebAR 3D (Realidad Aumentada)",
+        categoria: "Páginas Web",
+        descripcion: "Animación de Realidad Aumentada 3D directamente en el navegador sin instalar apps, usando A-Frame y AR.js.",
+        icono: "fas fa-vr-cardboard",
+        color: "#06b6d4",
+        tags: ["WebAR", "3D", "A-Frame"],
+        url: "https://silvermast1.github.io/realidadaumentADAGRAFICACION/"
+      },
+      {
+        id: "miniapps",
+        titulo: "Suite de Mini-Apps & Generador QR",
+        categoria: "Páginas Web",
+        descripcion: "Colección de mini-aplicaciones web incluyendo generador de códigos QR personalizados y utilidades multimedia.",
+        icono: "fas fa-qrcode",
+        color: "#eab308",
+        tags: ["Web App", "QR", "Utilidades"],
+        url: "https://silvermast1.github.io/miniapps/"
+      },
+      {
+        id: "asistente-ia",
+        titulo: "Asistente Virtual con Inteligencia Artificial",
+        categoria: "Páginas Web",
+        descripcion: "Aplicación web conversacional impulsada por inteligencia artificial para atención y automatización de consultas.",
+        icono: "fas fa-robot",
+        color: "#0ea5e9",
+        tags: ["Python", "IA", "Web App"],
+        url: ""
+      },
+      {
+        id: "invitaciones-showroom",
+        titulo: "Showroom de Invitaciones Digitales",
+        categoria: "Invitaciones",
+        descripcion: "Invitaciones web interactivas de alta gama para XV Años, Bodas y Fiestas Sociales con confirmación RSVP en Google Sheets.",
+        icono: "fas fa-envelope-open-text",
+        color: "#ec4899",
+        tags: ["XV Años & Bodas", "RSVP", "GitHub Pages"],
+        url: "https://alvapcompany.github.io/invitaciones_Fiestas/"
+      },
+      {
+        id: "xv-britney",
+        titulo: "Invitación Web Interactiva XV Años",
+        categoria: "Invitaciones",
+        descripcion: "Invitación digital personalizada para XV Años con diseño elegante, mapa de ubicación y confirmación de asistencia.",
+        icono: "fas fa-crown",
+        color: "#d946ef",
+        tags: ["XV Años", "Interactiva", "RSVP"],
+        url: "https://silvermast1.github.io/XV_Britney/"
+      },
+      {
+        id: "vainilla-saltillo",
+        titulo: "Vainilla | Cocina Contemporánea",
+        categoria: "Tarjetas NFC",
+        descripcion: "Perfil NFC interactivo para restaurante en Saltillo con menú digital, reservaciones por WhatsApp y reseñas de Google.",
+        icono: "fas fa-utensils",
+        color: "#f59e0b",
+        tags: ["NFC", "Restaurante", "Google Reviews"],
+        url: "https://alvapcompany.github.io/vainilla-saltillo/"
+      },
+      {
+        id: "daniel-aleman",
+        titulo: "Despacho Jurídico Daniel Alemán",
+        categoria: "Tarjetas NFC",
+        descripcion: "Tarjeta digital corporativa con ubicación GPS directa, redes oficiales y enlace a reseñas de Google.",
+        icono: "fas fa-briefcase",
+        color: "#6366f1",
+        tags: ["NFC", "Corporativo", "GPS"],
+        url: "https://alvapcompany.github.io/daniel-aleman/"
+      },
+      {
+        id: "doble2",
+        titulo: "Doble2 Store",
+        categoria: "Tarjetas NFC",
+        descripcion: "Perfil NFC minimalista para comercio local de gorras y perfumes con integración de TikTok, Instagram y WhatsApp.",
+        icono: "fas fa-store",
+        color: "#8b5cf6",
+        tags: ["NFC", "Comercio", "Minimal"],
+        url: "https://alvapcompany.github.io/Doble2/"
+      },
+      {
+        id: "raul-dj",
+        titulo: "Raúl DJ",
+        categoria: "Tarjetas NFC",
+        descripcion: "Tarjeta inteligente con diseño AMOLED para contrataciones y contacto directo por WhatsApp.",
+        icono: "fas fa-headphones",
+        color: "#22c55e",
+        tags: ["NFC", "Eventos", "AMOLED"],
+        url: "https://alvapcompany.github.io/raul-dj/"
+      },
+      {
+        id: "tacos-el-pastor",
+        titulo: "Taquería El Pastor Real",
+        categoria: "Tarjetas NFC",
+        descripcion: "Perfil NFC gastronómico con menú digital QR, pedidos a domicilio y enlace a apps de delivery.",
+        icono: "fas fa-pepper-hot",
+        color: "#f43f5e",
+        tags: ["NFC", "Menú QR", "Delivery"],
+        url: "https://alvapcompany.github.io/tacos-el-pastor/"
+      },
+      {
+        id: "jennifer",
+        titulo: "Perfil Social Jennifer",
+        categoria: "Tarjetas NFC",
+        descripcion: "Tarjeta digital personal estilo Obsidian Glass que centraliza WhatsApp, Instagram, Facebook y TikTok.",
+        icono: "fas fa-sparkles",
+        color: "#a855f7",
+        tags: ["NFC", "Personal", "Glass"],
+        url: "https://alvapcompany.github.io/jennifer/"
+      }
+    ];
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("catalogGrid");
+      grid.innerHTML = PROJECTS.map(p => {
+        const waHref = `${WA_BASE}?text=${encodeURIComponent("Hola, me interesa información sobre el proyecto: " + p.titulo)}`;
+        return `
+          <article class="card" data-category="${escapeHtml(p.categoria)}">
+            <div class="card-top">
+              <div class="card-icon" style="background: ${escapeHtml(p.color)}22; color: ${escapeHtml(p.color)}; border-color: ${escapeHtml(p.color)}44;">
+                <i class="${escapeHtml(p.icono)}"></i>
+              </div>
+              <span class="cat-pill">${escapeHtml(p.categoria)}</span>
+            </div>
+
+            <h2 class="card-title">${escapeHtml(p.titulo)}</h2>
+            <p class="card-desc">${escapeHtml(p.descripcion)}</p>
+
+            <div class="tags">
+              ${p.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
+            </div>
+
+            ${p.url ? `
+              <div class="preview-frame" id="preview-${escapeHtml(p.id)}">
+                <div class="preview-placeholder">
+                  <i class="${escapeHtml(p.icono)}" style="color: ${escapeHtml(p.color)};"></i>
+                  <span>Vista previa ligera bajo demanda</span>
+                  <button type="button" class="quick-view-btn" onclick="openQuickView('${escapeHtml(p.id)}', '${escapeHtml(p.url)}')">
+                    <i class="fas fa-eye"></i>
+                    <span>Vista Rápida</span>
+                  </button>
+                </div>
+                <div class="preview-stage"></div>
+              </div>
+            ` : ""}
+
+            <div class="actions">
+              ${p.url ? `
+                <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                  <span>Abrir ↗</span>
+                </a>
+                <a href="${escapeHtml(waHref)}" target="_blank" rel="noopener noreferrer" class="btn-wa">
+                  <i class="fab fa-whatsapp"></i>
+                  <span>Consultar</span>
+                </a>
+              ` : `
+                <a href="${escapeHtml(waHref)}" target="_blank" rel="noopener noreferrer" class="btn-wa">
+                  <i class="fab fa-whatsapp"></i>
+                  <span>Consultar por WhatsApp</span>
+                </a>
+              `}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    window.filterProjects = function (category, btnEl) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b === btnEl));
+      document.querySelectorAll(".card").forEach(card => {
+        const cat = card.getAttribute("data-category");
+        card.style.display = (category === "Todos" || cat === category) ? "" : "none";
+      });
+    };
+
+    window.openQuickView = function (id, url) {
+      const box = document.getElementById("preview-" + id);
+      if (!box) return;
+      const placeholder = box.querySelector(".preview-placeholder");
+      const stage = box.querySelector(".preview-stage");
+      placeholder.style.display = "none";
+      stage.classList.add("active");
+      stage.innerHTML = `
+        <div class="preview-loader">
+          <i class="fas fa-circle-notch fa-spin"></i>
+          <span>Cargando vista previa...</span>
+        </div>
+        <button type="button" class="preview-close-btn" onclick="closeQuickView('${escapeHtml(id)}')">
+          <i class="fas fa-times"></i> Cerrar
+        </button>
+        <iframe src="${escapeHtml(url)}" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" title="Vista rápida"></iframe>
+      `;
+      const iframe = stage.querySelector("iframe");
+      const loader = stage.querySelector(".preview-loader");
+      iframe.addEventListener("load", () => {
+        if (loader) loader.style.display = "none";
+      }, { once: true });
+    };
+
+    window.closeQuickView = function (id) {
+      const box = document.getElementById("preview-" + id);
+      if (!box) return;
+      const placeholder = box.querySelector(".preview-placeholder");
+      const stage = box.querySelector(".preview-stage");
+      stage.classList.remove("active");
+      stage.innerHTML = "";
+      placeholder.style.display = "flex";
+    };
+
+    renderGrid();
+  </script>
+</body>
+</html>
