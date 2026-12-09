@@ -5,23 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Catálogo de Proyectos | Alvap Digital Studio</title>
   <meta name="description" content="Portafolio y catálogo interactivo de proyectos de Alvap Digital Studio: Sistemas Web, Páginas Web, Invitaciones Digitales y Tarjetas NFC.">
-  <meta name="theme-color" content="#020617">
+  <meta name="theme-color" content="#060608">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
   <style>
     :root {
-      --bg-base: #020617;
-      --bg-matrix: radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.14), transparent 40%),
-                   radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.12), transparent 45%),
-                   linear-gradient(160deg, #020617 0%, #06131f 55%, #020617 100%);
-      --card-bg: rgba(10, 20, 35, 0.78);
-      --card-border: rgba(16, 185, 129, 0.25);
-      --card-border-hover: rgba(16, 185, 129, 0.75);
-      --accent: #10b981;
-      --accent-cyan: #06b6d4;
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
+      --bg-base: #060608;
+      --bg-obsidian: radial-gradient(circle at 18% 12%, rgba(212, 175, 55, 0.08), transparent 42%),
+                     radial-gradient(circle at 82% 18%, rgba(245, 215, 127, 0.06), transparent 45%),
+                     linear-gradient(165deg, #060608 0%, #0B0B0F 55%, #060608 100%);
+      --card-bg: #111116;
+      --card-border: rgba(212, 175, 55, 0.22);
+      --card-border-hover: rgba(212, 175, 55, 0.55);
+      --gold: #D4AF37;
+      --gold-gradient: linear-gradient(135deg, #F5D77F 0%, #D4AF37 50%, #AA8220 100%);
+      --text-main: #F8F5EC;
+      --text-muted: #A8A29E;
       --radius: 16px;
-      --font: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     * {
@@ -33,7 +37,7 @@
 
     body {
       font-family: var(--font);
-      background: var(--bg-matrix);
+      background: var(--bg-obsidian);
       background-attachment: fixed;
       color: var(--text-main);
       min-height: 100vh;
@@ -45,8 +49,8 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(2, 6, 23, 0.86);
-      backdrop-filter: blur(14px);
+      background: rgba(6, 6, 8, 0.88);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--card-border);
       padding: 12px 16px;
     }
@@ -64,29 +68,30 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 13px;
+      padding: 8px 14px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
       color: var(--text-main);
       text-decoration: none;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       transition: border-color 0.2s, background 0.2s;
       white-space: nowrap;
     }
 
     .back-btn:hover {
-      border-color: var(--accent);
-      background: rgba(16, 185, 129, 0.12);
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.1);
     }
 
     .topbar-title {
-      font-size: 1rem;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      letter-spacing: 0.01em;
       text-align: center;
-      background: linear-gradient(90deg, #f8fafc, #10b981);
+      background: var(--gold-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -97,10 +102,10 @@
       gap: 6px;
       padding: 8px 14px;
       border-radius: 10px;
-      background: #25d366;
-      color: #022c22;
+      background: var(--gold-gradient);
+      color: #060608;
       text-decoration: none;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       transition: transform 0.15s, opacity 0.2s;
       white-space: nowrap;
@@ -115,12 +120,22 @@
     .container {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 24px 16px 48px;
+      padding: 28px 16px 52px;
     }
 
     .hero {
       text-align: center;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
     }
 
     .hero p {
@@ -130,19 +145,28 @@
       margin: 0 auto;
     }
 
+    .hero-divider {
+      width: 64px;
+      height: 2px;
+      background: var(--gold-gradient);
+      margin: 16px auto 0;
+      border-radius: 999px;
+      opacity: 0.85;
+    }
+
     /* Filters */
     .filters {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 8px;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
     }
 
     .filter-btn {
       appearance: none;
       border: 1px solid var(--card-border);
-      background: rgba(15, 23, 42, 0.7);
+      background: var(--card-bg);
       color: var(--text-main);
       font-family: inherit;
       font-size: 0.82rem;
@@ -154,15 +178,16 @@
     }
 
     .filter-btn:hover {
-      border-color: var(--accent);
+      border-color: var(--card-border-hover);
       transform: translateY(-1px);
     }
 
     .filter-btn.active {
-      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+      background: var(--gold-gradient);
       border-color: transparent;
-      color: #020617;
-      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35);
+      color: #060608;
+      font-weight: 700;
+      box-shadow: 0 4px 16px rgba(212, 175, 55, 0.28);
     }
 
     /* Grid */
@@ -189,18 +214,22 @@
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
       transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
     .card:hover {
       border-color: var(--card-border-hover);
       transform: translateY(-2px);
+    }
+
+    .card-featured {
+      border-color: rgba(212, 175, 55, 0.6);
+      box-shadow: 0 10px 32px rgba(212, 175, 55, 0.12);
     }
 
     .card-top {
@@ -226,16 +255,17 @@
       font-size: 0.7rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #6ee7b7;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: #F5D77F;
     }
 
     .card-title {
-      font-size: 1.02rem;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
       font-weight: 700;
       color: var(--text-main);
       line-height: 1.3;
@@ -244,7 +274,7 @@
     .card-desc {
       font-size: 0.85rem;
       color: var(--text-muted);
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
     .tags {
@@ -263,10 +293,10 @@
     .price-badge {
       font-size: 0.85rem;
       font-weight: 800;
-      padding: 4px 11px;
+      padding: 4px 12px;
       border-radius: 999px;
-      background: linear-gradient(135deg, #10b981, #06b6d4);
-      color: #020617;
+      background: var(--gold-gradient);
+      color: #060608;
     }
 
     .promo-badge {
@@ -274,18 +304,18 @@
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(0, 255, 157, 0.14);
-      border: 1px solid rgba(0, 255, 157, 0.45);
-      color: #6ee7b7;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: #F5D77F;
     }
 
     .tag {
       font-size: 0.7rem;
       padding: 3px 8px;
       border-radius: 6px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(212, 175, 55, 0.16);
+      color: #D6D3D1;
     }
 
     /* Small-screen On-Demand Preview */
@@ -295,8 +325,8 @@
       height: 220px;
       border-radius: 12px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: #030712;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      background: #060608;
     }
 
     .preview-placeholder {
@@ -309,7 +339,7 @@
       gap: 10px;
       padding: 16px;
       text-align: center;
-      background: radial-gradient(circle at center, rgba(16, 185, 129, 0.08), transparent 70%);
+      background: radial-gradient(circle at center, rgba(212, 175, 55, 0.07), transparent 70%);
     }
 
     .preview-placeholder i {
@@ -324,9 +354,9 @@
 
     .quick-view-btn {
       appearance: none;
-      border: 1px solid rgba(16, 185, 129, 0.5);
-      background: rgba(16, 185, 129, 0.16);
-      color: #6ee7b7;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      background: rgba(212, 175, 55, 0.14);
+      color: #F5D77F;
       font-family: inherit;
       font-size: 0.8rem;
       font-weight: 700;
@@ -340,7 +370,7 @@
     }
 
     .quick-view-btn:hover {
-      background: rgba(16, 185, 129, 0.28);
+      background: rgba(212, 175, 55, 0.26);
       transform: translateY(-1px);
     }
 
@@ -349,7 +379,7 @@
       width: 100%;
       height: 100%;
       display: none;
-      background: #0f172a;
+      background: #0B0B0F;
     }
 
     .preview-stage.active {
@@ -365,8 +395,8 @@
       justify-content: center;
       gap: 8px;
       font-size: 0.78rem;
-      color: #6ee7b7;
-      background: #030712;
+      color: #F5D77F;
+      background: #060608;
       z-index: 2;
     }
 
@@ -385,9 +415,9 @@
       right: 8px;
       z-index: 5;
       appearance: none;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(2, 6, 23, 0.85);
-      color: #f8fafc;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      background: rgba(6, 6, 8, 0.88);
+      color: #F8F5EC;
       font-family: inherit;
       font-size: 0.72rem;
       font-weight: 700;
@@ -429,15 +459,15 @@
 
     .btn-primary {
       flex: 1 1 auto;
-      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
-      color: #020617;
+      background: var(--gold-gradient);
+      color: #060608;
     }
 
     .btn-wa {
       flex: 1 1 auto;
-      background: rgba(37, 211, 102, 0.15);
-      border: 1px solid rgba(37, 211, 102, 0.5);
-      color: #86efac;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: #F5D77F;
     }
 
     .btn-primary:hover,
@@ -464,7 +494,9 @@
 
   <main class="container">
     <div class="hero">
+      <span class="hero-eyebrow">ALVAP DIGITAL STUDIO • PORTAFOLIO</span>
       <p>Explora nuestros sistemas web, páginas corporativas, invitaciones digitales y tarjetas NFC inteligentes. Usa <strong>Vista Rápida</strong> para previsualizar en vivo.</p>
+      <div class="hero-divider"></div>
     </div>
 
     <div class="filters" role="tablist" aria-label="Filtrar proyectos por categoría">
@@ -632,7 +664,7 @@
         const waMsg = `Hola, me interesa información sobre el proyecto: ${p.titulo}${waDetails ? ` (${waDetails})` : ""}`;
         const waHref = `${WA_BASE}?text=${encodeURIComponent(waMsg)}`;
         return `
-          <article class="card" data-category="${escapeHtml(p.categoria)}">
+          <article class="card${p.id === "tarjeta-nfc-linktree" ? " card-featured" : ""}" data-category="${escapeHtml(p.categoria)}">
             <div class="card-top">
               <div class="card-icon" style="background: ${escapeHtml(p.color)}22; color: ${escapeHtml(p.color)}; border-color: ${escapeHtml(p.color)}44;">
                 <i class="${escapeHtml(p.icono)}"></i>
