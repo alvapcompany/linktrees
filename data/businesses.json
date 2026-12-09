@@ -45,7 +45,11 @@
         "descripcion": "Sistema completo para administrar negocios NFC, personalizar temas en vivo y medir clics y visitas en tiempo real.",
         "icono": "fas fa-chart-line",
         "color": "#6366f1",
-        "tags": ["Dashboard", "Analíticas", "NFC"],
+        "tags": [
+          "Dashboard",
+          "Analíticas",
+          "NFC"
+        ],
         "url": "https://alvapcompany.github.io/linktrees/",
         "cta_label": "Ver Demo"
       },
@@ -58,7 +62,11 @@
         "descripcion": "Plataforma odontológica conectada a Google Sheets con directorio de pacientes, historial clínico, agenda de citas y exportación a PDF.",
         "icono": "fas fa-tooth",
         "color": "#14b8a6",
-        "tags": ["Clínica", "PDF", "Google Sheets"],
+        "tags": [
+          "Clínica",
+          "PDF",
+          "Google Sheets"
+        ],
         "url": "https://silvermast1.github.io/consultorio-dental-agenda/",
         "cta_label": "Ver Demo / Cotizar Similar"
       },
@@ -71,7 +79,11 @@
         "descripcion": "Sistema web en React y Firebase para gestión, consulta y seguimiento de expedientes legales en tiempo real.",
         "icono": "fas fa-scale-balanced",
         "color": "#3b82f6",
-        "tags": ["React", "TypeScript", "Firebase"],
+        "tags": [
+          "React",
+          "TypeScript",
+          "Firebase"
+        ],
         "url": "",
         "cta_label": "Cotizar Similar"
       },
@@ -84,7 +96,11 @@
         "descripcion": "Plataforma web para intercambiar habilidades entre personas con videollamadas y gestión de sesiones.",
         "icono": "fas fa-users",
         "color": "#8b5cf6",
-        "tags": ["Web App", "Videollamadas", "Comunidad"],
+        "tags": [
+          "Web App",
+          "Videollamadas",
+          "Comunidad"
+        ],
         "url": "",
         "cta_label": "Ver Demo / Cotizar Similar"
       },
@@ -97,7 +113,11 @@
         "descripcion": "Sistema en Node.js que genera repositorios, despliega invitaciones web en GitHub Pages y conecta confirmaciones con Google Sheets.",
         "icono": "fas fa-wand-magic-sparkles",
         "color": "#f97316",
-        "tags": ["Node.js", "Automatización", "RSVP"],
+        "tags": [
+          "Node.js",
+          "Automatización",
+          "RSVP"
+        ],
         "url": "",
         "cta_label": "Cotizar Similar"
       },
@@ -110,7 +130,11 @@
         "descripcion": "Página web profesional para estudio de arquitectura con galería de proyectos y diseño responsivo.",
         "icono": "fas fa-building",
         "color": "#64748b",
-        "tags": ["Arquitectura", "Portafolio", "Web"],
+        "tags": [
+          "Arquitectura",
+          "Portafolio",
+          "Web"
+        ],
         "url": "https://silvermast1.github.io/paginaArquitectura/",
         "cta_label": "Ver Demo / Cotizar Similar"
       },
@@ -123,7 +147,11 @@
         "descripcion": "Animación de Realidad Aumentada 3D directamente en el navegador sin instalar apps, usando A-Frame y AR.js.",
         "icono": "fas fa-vr-cardboard",
         "color": "#06b6d4",
-        "tags": ["WebAR", "3D", "A-Frame"],
+        "tags": [
+          "WebAR",
+          "3D",
+          "A-Frame"
+        ],
         "url": "https://silvermast1.github.io/realidadaumentADAGRAFICACION/",
         "cta_label": "Ver Demo / Cotizar Similar"
       },
@@ -136,7 +164,11 @@
         "descripcion": "Colección de mini-aplicaciones web incluyendo generador de códigos QR personalizados y utilidades multimedia.",
         "icono": "fas fa-qrcode",
         "color": "#eab308",
-        "tags": ["Web App", "QR", "Utilidades"],
+        "tags": [
+          "Web App",
+          "QR",
+          "Utilidades"
+        ],
         "url": "https://silvermast1.github.io/miniapps/",
         "cta_label": "Ver Demo / Cotizar Similar"
       },
@@ -149,7 +181,11 @@
         "descripcion": "Aplicación web conversacional impulsada por inteligencia artificial para atención y automatización de consultas.",
         "icono": "fas fa-robot",
         "color": "#0ea5e9",
-        "tags": ["Python", "IA", "Web App"],
+        "tags": [
+          "Python",
+          "IA",
+          "Web App"
+        ],
         "url": "",
         "cta_label": "Cotizar Similar"
       },
@@ -162,7 +198,11 @@
         "descripcion": "Invitaciones web interactivas de alta gama para XV Años, Bodas y Fiestas Sociales con confirmación RSVP en Google Sheets.",
         "icono": "fas fa-envelope-open-text",
         "color": "#ec4899",
-        "tags": ["XV Años & Bodas", "RSVP", "GitHub Pages"],
+        "tags": [
+          "XV Años & Bodas",
+          "RSVP",
+          "GitHub Pages"
+        ],
         "url": "https://alvapcompany.github.io/invitaciones_Fiestas/",
         "cta_label": "Ver Showroom"
       },
@@ -175,7 +215,11 @@
         "descripcion": "Invitación digital personalizada para XV Años con diseño elegante, mapa de ubicación y confirmación de asistencia.",
         "icono": "fas fa-crown",
         "color": "#d946ef",
-        "tags": ["XV Años", "Interactiva", "RSVP"],
+        "tags": [
+          "XV Años",
+          "Interactiva",
+          "RSVP"
+        ],
         "url": "https://silvermast1.github.io/XV_Britney/",
         "cta_label": "Ver Demo / Cotizar Similar"
       },
@@ -188,7 +232,11 @@
         "descripcion": "Perfil NFC interactivo para restaurante en Saltillo con menú digital, reservaciones por WhatsApp y reseñas de Google.",
         "icono": "fas fa-utensils",
         "color": "#f59e0b",
-        "tags": ["NFC", "Restaurante", "Google Reviews"],
+        "tags": [
+          "NFC",
+          "Restaurante",
+          "Google Reviews"
+        ],
         "url": "https://alvapcompany.github.io/vainilla-saltillo/",
         "cta_label": "Ver Ejemplo"
       },
@@ -201,7 +249,11 @@
         "descripcion": "Tarjeta digital corporativa con ubicación GPS directa, redes oficiales y enlace a reseñas de Google.",
         "icono": "fas fa-briefcase",
         "color": "#6366f1",
-        "tags": ["NFC", "Corporativo", "GPS"],
+        "tags": [
+          "NFC",
+          "Corporativo",
+          "GPS"
+        ],
         "url": "https://alvapcompany.github.io/daniel-aleman/",
         "cta_label": "Ver Ejemplo"
       },
@@ -214,7 +266,11 @@
         "descripcion": "Perfil NFC minimalista para comercio local de gorras y perfumes con integración de TikTok, Instagram y WhatsApp.",
         "icono": "fas fa-store",
         "color": "#8b5cf6",
-        "tags": ["NFC", "Comercio", "Minimal"],
+        "tags": [
+          "NFC",
+          "Comercio",
+          "Minimal"
+        ],
         "url": "https://alvapcompany.github.io/Doble2/",
         "cta_label": "Ver Ejemplo"
       },
@@ -227,7 +283,11 @@
         "descripcion": "Tarjeta inteligente con diseño AMOLED para contrataciones y contacto directo por WhatsApp.",
         "icono": "fas fa-headphones",
         "color": "#22c55e",
-        "tags": ["NFC", "Eventos", "AMOLED"],
+        "tags": [
+          "NFC",
+          "Eventos",
+          "AMOLED"
+        ],
         "url": "https://alvapcompany.github.io/raul-dj/",
         "cta_label": "Ver Ejemplo"
       },
@@ -240,7 +300,11 @@
         "descripcion": "Perfil NFC gastronómico con menú digital QR, pedidos a domicilio y enlace a apps de delivery.",
         "icono": "fas fa-pepper-hot",
         "color": "#f43f5e",
-        "tags": ["NFC", "Menú QR", "Delivery"],
+        "tags": [
+          "NFC",
+          "Menú QR",
+          "Delivery"
+        ],
         "url": "https://alvapcompany.github.io/tacos-el-pastor/",
         "cta_label": "Ver Ejemplo"
       },
@@ -253,7 +317,11 @@
         "descripcion": "Tarjeta digital personal estilo Obsidian Glass que centraliza WhatsApp, Instagram, Facebook y TikTok.",
         "icono": "fas fa-sparkles",
         "color": "#a855f7",
-        "tags": ["NFC", "Personal", "Glass"],
+        "tags": [
+          "NFC",
+          "Personal",
+          "Glass"
+        ],
         "url": "https://alvapcompany.github.io/jennifer/",
         "cta_label": "Ver Ejemplo"
       }
@@ -324,10 +392,10 @@
     "password": "VAINILLA123",
     "botones_adicionales": [],
     "fecha_actualizacion": "2026-11-20T02:41:05.589Z",
-    "google_rating": 4.8,
+    "google_rating": 4.4,
     "google_total_reviews": 739,
     "google_reviews": {
-      "rating_promedio": 4.8,
+      "rating_promedio": 4.4,
       "total_reviews": 739,
       "reviews": [
         {
@@ -338,7 +406,7 @@
           "comentario": "No conocía este lugar.\nVine por las promociones que salen en videos esperando algo bueno.\nQue grata sorpresa esta buenísimo 👏  la pasta Alfredo muy buena y la mixologia de mezcal esta genial.\nMuy buena atención en todo momento pidan los atienda Alejandro.\nExcelente volvería a venir."
         }
       ],
-      "ultima_actualizacion": "2026-12-09T08:14:32.070Z"
+      "ultima_actualizacion": "2026-12-09T20:04:44.949Z"
     }
   },
   "barbacoasofi": {
