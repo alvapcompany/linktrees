@@ -423,6 +423,98 @@
         }).join("")}
       </div>
 
+      ${Array.isArray(b.catalogo) && b.catalogo.length > 0 ? (() => {
+        const uniqueCategories = [...new Set(b.catalogo.map(item => item.categoria).filter(Boolean))];
+        const waBase = b.boton_whatsapp ? String(b.boton_whatsapp).trim() : "";
+        return `
+      <section class="catalog-section" aria-label="${escapeHtml(b.catalogo_titulo || 'Catálogo')}">
+        <div class="catalog-header">
+          <h2 class="catalog-title">${escapeHtml(b.catalogo_titulo || "Catálogo")}</h2>
+          ${b.catalogo_subtitulo ? `<p class="catalog-subtitle">${escapeHtml(b.catalogo_subtitulo)}</p>` : ""}
+        </div>
+
+        ${uniqueCategories.length > 0 ? `
+        <div class="catalog-filters" role="tablist" aria-label="Filtrar catálogo por categoría">
+          ${["Todos", ...uniqueCategories].map((cat, idx) => `
+            <button type="button"
+                    class="catalog-filter-btn${idx === 0 ? " active" : ""}"
+                    onclick="window.filterCatalog('${escapeHtml(cat)}', this)">
+              ${escapeHtml(cat)}
+            </button>
+          `).join("")}
+        </div>
+        ` : ""}
+
+        <div class="catalog-grid">
+          ${b.catalogo.map(item => {
+            const cat = item.categoria || "";
+            const iconColor = item.color || "var(--primary-color)";
+            const itemUrl = item.url ? String(item.url).trim() : "";
+            const itemId = escapeHtml(item.id || item.titulo || "item");
+            const waText = `Hola, me interesa un proyecto similar a: ${item.titulo || ""}${item.precio ? ` (${item.precio})` : ""}`;
+            const waHref = waBase ? `${waBase}${waBase.includes("?") ? "&" : "?"}text=${encodeURIComponent(waText)}` : "";
+
+            return `
+            <article class="catalog-card" data-category="${escapeHtml(cat)}">
+              <div class="catalog-card-top">
+                <div class="catalog-icon" style="background: ${escapeHtml(iconColor)}22; color: ${escapeHtml(iconColor)}; border-color: ${escapeHtml(iconColor)}44;">
+                  <i class="${escapeHtml(item.icono || "fas fa-cube")}"></i>
+                </div>
+                <div class="catalog-meta-badges">
+                  ${cat ? `<span class="catalog-category-pill">${escapeHtml(cat)}</span>` : ""}
+                  ${item.precio ? `<span class="catalog-price-badge">${escapeHtml(item.precio)}</span>` : ""}
+                  ${item.tiempo_entrega ? `<span class="catalog-delivery"><i class="far fa-clock"></i> ${escapeHtml(item.tiempo_entrega)}</span>` : ""}
+                </div>
+              </div>
+
+              <h3 class="catalog-card-title">${escapeHtml(item.titulo || "")}</h3>
+              ${item.descripcion ? `<p class="catalog-card-desc">${escapeHtml(item.descripcion)}</p>` : ""}
+
+              ${Array.isArray(item.tags) && item.tags.length > 0 ? `
+              <div class="catalog-tags">
+                ${item.tags.map(tag => `<span class="catalog-tag">${escapeHtml(tag)}</span>`).join("")}
+              </div>
+              ` : ""}
+
+              <div class="catalog-actions">
+                ${itemUrl ? `
+                  <a href="${escapeHtml(itemUrl)}"
+                     target="_blank"
+                     rel="noopener noreferrer"
+                     class="catalog-action-btn"
+                     onclick="trackClick('${effectiveBizId}', 'catalogo_${itemId}')">
+                    <span>${escapeHtml(item.cta_label || "Ver Demo")}</span>
+                    <i class="fas fa-external-link-alt"></i>
+                  </a>
+                  ${waHref ? `
+                  <a href="${escapeHtml(waHref)}"
+                     target="_blank"
+                     rel="noopener noreferrer"
+                     class="catalog-quote-btn"
+                     onclick="trackClick('${effectiveBizId}', 'catalogo_cotizar_${itemId}')">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>Cotizar</span>
+                  </a>
+                  ` : ""}
+                ` : (waHref ? `
+                  <a href="${escapeHtml(waHref)}"
+                     target="_blank"
+                     rel="noopener noreferrer"
+                     class="catalog-action-btn catalog-action-wa"
+                     onclick="trackClick('${effectiveBizId}', 'catalogo_cotizar_${itemId}')">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>Cotizar por WhatsApp</span>
+                  </a>
+                ` : "")}
+              </div>
+            </article>
+            `;
+          }).join("")}
+        </div>
+      </section>
+        `;
+      })() : ""}
+
       <div class="linktree-footer">
         <button class="share-action-btn" onclick="openShareModal('${b.nombre_negocio}')" title="Compartir este perfil">
           <i class="fas fa-share-alt"></i>
@@ -546,6 +638,17 @@
       }
     }
   }
+
+  window.filterCatalog = function (category, btnEl) {
+    document.querySelectorAll(".catalog-filter-btn").forEach(btn => {
+      btn.classList.toggle("active", btn === btnEl);
+    });
+    document.querySelectorAll(".catalog-card").forEach(card => {
+      const cardCat = card.getAttribute("data-category") || "";
+      const show = category === "Todos" || cardCat === category;
+      card.style.display = show ? "" : "none";
+    });
+  };
 
   // Funciones de Modal y Compartir
   window.openShareModal = function () {
