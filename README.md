@@ -25,6 +25,7 @@ Plataforma central para crear, previsualizar, modificar y desplegar **Linktrees 
 | **RAUL** | `raul-dj` | [raul-dj](https://github.com/alvapcompany/raul-dj) | [Abrir Linktree](https://alvapcompany.github.io/raul-dj/) | [Ver Dashboard](https://alvapcompany.github.io/raul-dj/dashboard.html) | [Editar](https://alvapcompany.github.io/linktrees/admin/?id=raul-dj) |
 | **Doble2** | `doble2` | [Doble2](https://github.com/alvapcompany/Doble2) | [Abrir Linktree](https://alvapcompany.github.io/Doble2/) | [Ver Dashboard](https://alvapcompany.github.io/Doble2/dashboard.html) | [Editar](https://alvapcompany.github.io/linktrees/admin/?id=doble2) |
 | **Jennifer** | `jennifer` | [jennifer](https://github.com/alvapcompany/jennifer) | [Abrir Linktree](https://alvapcompany.github.io/jennifer/) | [Ver Dashboard](https://alvapcompany.github.io/jennifer/dashboard.html) | [Editar](https://alvapcompany.github.io/linktrees/admin/?id=jennifer) |
+| **Saldos-Store** | `saldos-store` | [saldos-store](https://github.com/alvapcompany/saldos-store) | [Abrir Linktree](https://alvapcompany.github.io/saldos-store/) | [Ver Dashboard](https://alvapcompany.github.io/saldos-store/dashboard.html) | [Editar](https://alvapcompany.github.io/linktrees/admin/?id=saldos-store) |
 
 ---
 
