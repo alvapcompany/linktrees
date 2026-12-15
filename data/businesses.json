@@ -100,28 +100,7 @@
     "botones_adicionales": [],
     "fecha_actualizacion": "2026-11-20T02:41:05.589Z",
     "google_rating": 4.4,
-    "google_total_reviews": 760,
-    "google_reviews": {
-      "rating_promedio": 4.4,
-      "total_reviews": 760,
-      "reviews": [
-        {
-          "autor": "Azkur Ibrahim Valencia Velazco",
-          "rating": 3,
-          "tiempo": "Editado una semana atrás",
-          "isNew": true,
-          "comentario": "Comida excelente, buena recepción, pero la agilidad del servicio ya adentro, es deplorable.\nHe acudido en más de 5 ocasiones a probar la comida del día y cenas, pero la atención y la rapidez cada vez son peores, donde he estado más de media hora esperando a que me sirvan, pues hay mucha desorganización en los meseros.\nLa comida está muy rica, se siente casera y con bastante sabor, buenos ingredientes y de calidad, además de servir en buenas porciones.\nLa amabilidad del personal es muy buena, la comida también, pero si el servicio es lento y a veces descuidado, el comensal se harta, se va y termina por ya no volver."
-        },
-        {
-          "autor": "Daniel Gibran Ulloa Cisneros",
-          "rating": 5,
-          "tiempo": "Hace un mes",
-          "isNew": true,
-          "comentario": "No conocía este lugar.\nVine por las promociones que salen en videos esperando algo bueno.\nQue grata sorpresa esta buenísimo 👏  la pasta Alfredo muy buena y la mixologia de mezcal esta genial.\nMuy buena atención en todo momento pidan los atienda Alejandro.\nExcelente volvería a venir."
-        }
-      ],
-      "ultima_actualizacion": "2026-12-15T09:03:20.049Z"
-    }
+    "google_total_reviews": 709
   },
   "barbacoasofi": {
     "id": "barbacoasofi",
@@ -305,5 +284,41 @@
     "custom_colors_active": false,
     "fecha_actualizacion": "2026-12-08T19:23:01.017Z",
     "google_rating": 4.8
+  },
+  "saldos-store": {
+    "id": "saldos-store",
+    "github_repo": "saldos-store",
+    "gas_url": "https://script.google.com/macros/s/AKfycbxBcbAkwfeyGWMJIEMO6_hZv5ZNOYrtxMerSYLRPDfObHHJsH_6g_Pa-QWLI9xub0OA/exec",
+    "deploy_individual_repo": true,
+    "repo_url": "https://github.com/alvapcompany/saldos-store",
+    "pages_url": "https://alvapcompany.github.io/saldos-store/",
+    "dashboard_url": "https://alvapcompany.github.io/saldos-store/dashboard.html",
+    "nombre_negocio": "Saldos-Store",
+    "categoria": "Outlet de Costco",
+    "descripcion": "Venta de Articulos de Costco sin membresia",
+    "avatar_url": "https://cdn.jsdelivr.net/gh/alvapcompany/imagenes@main/logos/saldos-store.webp",
+    "portada_url": "https://cdn.jsdelivr.net/gh/alvapcompany/imagenes@main/portadas/saldos-storefondo.webp",
+    "tema": "gastro-style-56",
+    "boton_whatsapp": "https://chat.whatsapp.com/Kq9o0fIdbq17NdF5TcqPzf?s=sh&p=a&iam=2",
+    "boton_facebook": "https://www.facebook.com/share/1JHC9SyHMa/",
+    "boton_instagram": "https://www.instagram.com/saldostore?cnvx=MTFqamdxNjRraHZraQ==",
+    "boton_tiktok": "https://www.tiktok.com/@saldostore?_r=1&_t=ZS-9CFtUHq9Zlx",
+    "boton_ubicacion": "https://maps.app.goo.gl/Lmmg2Jboqb9MS7GfA",
+    "boton_extra_label": "",
+    "boton_extra_url": "",
+    "color_primario": "#1a7f06",
+    "color_acento": "#ff7300",
+    "color_btn_whatsapp": "#25d366",
+    "color_btn_instagram": "#e1306c",
+    "color_btn_facebook": "#1877f2",
+    "color_btn_tiktok": "#fe2c55",
+    "color_btn_ubicacion": "#ea4335",
+    "color_btn_extra": "#eab308",
+    "estilo_botones": "border_glow",
+    "link_google_negocio": "https://g.page/r/CbCE5mHC0y4fEBE/review",
+    "password": "S4ld0s-St0r3.",
+    "botones_adicionales": [],
+    "custom_colors_active": false,
+    "fecha_actualizacion": "2026-12-15T19:53:03.213Z"
   }
 }
