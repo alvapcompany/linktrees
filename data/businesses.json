@@ -106,6 +106,13 @@
       "total_reviews": 794,
       "reviews": [
         {
+          "autor": "Andres Rodriguez",
+          "rating": 4,
+          "tiempo": "2 semanas atrás",
+          "isNew": true,
+          "comentario": "Bueno para desayunos. Estaba MUY lleno un sabado en la mañana. El servicio fue un poco tardado pero se entiende por la cantidad de gente que habia.\n\nLa comida estaba buena, tenia mucha variedad en el menu y sin duda pensamos regresar para probar el resto del menu"
+        },
+        {
           "autor": "Daniel Gibran Ulloa Cisneros",
           "rating": 5,
           "tiempo": "Hace un mes",
@@ -120,7 +127,7 @@
           "comentario": "Comida excelente, buena recepción, pero la agilidad del servicio ya adentro, es deplorable.\nHe acudido en más de 5 ocasiones a probar la comida del día y cenas, pero la atención y la rapidez cada vez son peores, donde he estado más de media hora esperando a que me sirvan, pues hay mucha desorganización en los meseros.\nLa comida está muy rica, se siente casera y con bastante sabor, buenos ingredientes y de calidad, además de servir en buenas porciones.\nLa amabilidad del personal es muy buena, la comida también, pero si el servicio es lento y a veces descuidado, el comensal se harta, se va y termina por ya no volver."
         }
       ],
-      "ultima_actualizacion": "2026-12-23T18:21:49.377Z"
+      "ultima_actualizacion": "2026-12-24T03:54:32.800Z"
     }
   },
   "barbacoasofi": {
